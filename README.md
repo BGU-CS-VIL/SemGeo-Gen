@@ -101,7 +101,8 @@ From a folder of weakly aligned `.glb` models of one category (coarse category-l
 ```bash
 python scripts/generate_spair.py --data_dir assets/car --category car --spair_root data/SPair-71k-synth
 ```
-This writes 12K pairs in the SPair-71k format, ready for SPair-71k training pipelines.
+This writes 12K image pairs per category in the SPair-71k format (rendered views are reused across
+pairs, so only a few hundred images per category are needed), ready for SPair-71k training pipelines.
 
 ## License
 
