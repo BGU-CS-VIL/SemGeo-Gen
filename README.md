@@ -21,7 +21,7 @@ SPair-71k.
 - [x] KeypointNet evaluation, reproducing the paper table (`scripts/eval_keypointnet.py`)
 - [x] Efficient synthetic SPair-71k data generation for training (`scripts/generate_spair.py`)
 - [ ] GeoAware-SC and MARCO training code: pretraining on our generated data, then fine-tuning on SPair-71k
-- [ ] List / download script for the 3D assets used to generate the training data
+- [ ] List / download script for the 3D assets (from Objaverse-OA) used to generate the training data
 
 ## Installation
 
