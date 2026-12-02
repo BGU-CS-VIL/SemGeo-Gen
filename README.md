@@ -3,7 +3,8 @@
 **Unsupervised Generation of Approximate Cross-Instance Semantic-Geometric Correspondences**
 Roy Amoyal, Shira Ifergane, Oren Freifeld — *NeurIPS 2026*
 
-[[Paper]](https://arxiv.org/abs/2610.32663) [[Project page]](https://bgu-cs-vil.github.io/SemGeo-Gen/)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.32663-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.32663)
+[![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg?logo=googlechrome&logoColor=white)](https://bgu-cs-vil.github.io/SemGeo-Gen/)
 
 SemGeo-Gen generates approximate cross-instance correspondences from collections of
 roughly rotation-aligned 3D objects, without any annotation. It lifts multi-view DINOv2
@@ -17,7 +18,7 @@ to pretrain state-of-the-art semantic-correspondence models before fine-tuning o
 - [x] SemGeo-Gen 3D correspondence generation (`semgeo/`, `scripts/match_meshes.py`)
 - [x] KeypointNet evaluation, reproducing the paper table (`scripts/eval_keypointnet.py`)
 - [x] Efficient synthetic SPair-71k data generation for training (`scripts/generate_spair.py`)
-- [ ] GeoAware-SC and MARCO training code (pretraining on generated data, fine-tuning on SPair-71k), without the generated data
+- [ ] GeoAware-SC and MARCO training code: pretraining on our generated data, then fine-tuning on SPair-71k
 - [ ] List / download script for the 3D assets used to generate the training data
 - [ ] License
 
@@ -63,35 +64,13 @@ res['src_corr'], res['tgt_corr'], res['cos']
 
 ## Reproducing the KeypointNet evaluation
 
-**Data.** Download [KeypointNet](https://github.com/qq456cvb/KeypointNet) (annotations,
-point clouds and meshes) to `data/KeypointNet`:
-```
-data/KeypointNet/annotations/<class>.json          (a folder named jsons/ also works)
-data/KeypointNet/pcds/<synset>/<model_id>.pcd
-data/KeypointNet/ShapeNetCore.v2.ply/<synset>/<model_id>.ply
-```
-`data/keypointnet_splits/` holds the exact model subsets of the paper: three random
-100-model subsets per category (`<class>_<seed>.txt`) and all 38 Cap / 90 Helmet models.
-
-**One run** (one category, one subset):
+Download [KeypointNet](https://github.com/qq456cvb/KeypointNet) to `data/KeypointNet`
+(`annotations/`, `pcds/`, `ShapeNetCore.v2.ply/`). The paper's model subsets are in
+`data/keypointnet_splits/`.
 ```bash
-python scripts/eval_keypointnet.py --keypointnet_root data/KeypointNet --category car \
-    --split data/keypointnet_splits/car_42.txt --work_dir runs/keypointnet/car_42
+bash scripts/reproduce_keypointnet.sh data/KeypointNet runs/keypointnet "0 1 2 3"   # GPU ids
 ```
-**The full table** (44 runs; shards every run over the listed GPUs; resumable):
-```bash
-bash scripts/reproduce_keypointnet.sh data/KeypointNet runs/keypointnet "0 1 2 3"
-```
-
-**Protocol.** All pairs of a subset are considered; pairs failing the pair filter are
-skipped. For each semantic keypoint annotated on both shapes, the retained correspondence
-whose source point is nearest to the ground-truth source keypoint is used, if it lies within
-0.05 x the target bounding-box diagonal ("found"); it is correct at threshold alpha if its
-target point lies within alpha x the target bounding-box diagonal of the ground-truth target
-keypoint. PCK is computed over found keypoints; the **GT-used rate** is the fraction of
-keypoints that are found. `results.json` also reports per-semantic-label counts.
-
-**Expected results** (mean over subsets; Mean / Median over the 16 categories):
+**Expected results:**
 
 | Category | PCK@.05 | PCK@.10 | PCK@.15 | PCK@.20 |
 |---|---|---|---|---|
@@ -114,28 +93,14 @@ keypoints that are found. `results.json` also reports per-semantic-label counts.
 | **Mean** | **0.75** | **0.93** | **0.97** | **0.99** |
 | **Median** | **0.78** | **0.96** | **0.98** | **0.99** |
 
-Median GT-used rate: 57.6%. Registration dominates the cost (about 10 s per retained pair on
-one GPU; ~3.5K retained pairs per 100-model subset).
 
 ## Generating synthetic SPair-71k training data
 
-Put the textured models (`.glb`) of one category in a folder; models must be roughly
-rotation-aligned (category-level canonical orientation). Then:
+From a folder of roughly rotation-aligned `.glb` models of one category:
 ```bash
 python scripts/generate_spair.py --data_dir assets/car --category car --spair_root data/SPair-71k-synth
 ```
-This writes 12,000 pairs per category in the SPair-71k layout (`JPEGImages/`, `Masks/`,
-`ImageAnnotation/`, `PairAnnotation/trn/`), so the generated pairs can be read by any
-SPair-71k training pipeline (merge them with the real `trn` split or use them for a separate
-pretraining stage). In the paper we generate 12K pairs for each of the 9 rigid SPair-71k
-categories (aeroplane, bicycle, boat, bus, car, chair, motorbike, train, tvmonitor).
-
-Each model is rendered from a set of random views once (more if needed to reach the target),
-and every (source view, target view) combination of a model pair is tried, keeping combinations
-with >= 3 mutually visible correspondences and farthest-point sampling up to 30 keypoints.
-Useful options: `--target_pairs`, `--num_vis N` (save N 2D visualisations),
-`--max_view_pairs_per_model_pair` (spread the pairs over more shape pairs; off by default),
-`--precompute_all_pairs` (register every model pair up front instead of on demand).
+This writes 12K pairs in the SPair-71k format, ready for SPair-71k training pipelines.
 
 ## Citation
 
