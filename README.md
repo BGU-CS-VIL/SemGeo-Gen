@@ -6,12 +6,14 @@ Roy Amoyal, Shira Ifergane, Oren Freifeld — *NeurIPS 2026*
 [![arXiv](https://img.shields.io/badge/arXiv-2610.32663-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.32663)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg?logo=googlechrome&logoColor=white)](https://bgu-cs-vil.github.io/SemGeo-Gen/)
 
-SemGeo-Gen generates approximate cross-instance correspondences from collections of
-roughly rotation-aligned 3D objects, without any annotation. It lifts multi-view DINOv2
-features to 3D, aligns two instances with a continuous piecewise-affine (CPA) grid
-deformation, and keeps only semantically consistent matches. The 3D correspondences can be
-projected into rendered views, giving 3D-3D, 3D-2D and 2D-2D supervision; we use the 2D pairs
-to pretrain state-of-the-art semantic-correspondence models before fine-tuning on SPair-71k.
+SemGeo-Gen is an unsupervised method for generating approximate cross-instance
+semantic-geometric supervision from weakly aligned 3D object collections. Given only coarse
+category-level rotation alignment, it lifts multi-view DINOv2 features to 3D, aligns object
+instances using continuous piecewise-affine (CPA) registration, and prunes candidate matches
+using semantic consistency. The resulting 3D correspondences can be projected into rendered
+views, yielding scalable 3D-3D, 3D-2D, and 2D-2D supervision without manual annotation; we use
+the 2D pairs to pretrain state-of-the-art semantic correspondence models before fine-tuning on
+SPair-71k.
 
 ## Release status
 
@@ -96,7 +98,7 @@ bash scripts/reproduce_keypointnet.sh data/KeypointNet runs/keypointnet "0 1 2 3
 
 ## Generating synthetic SPair-71k training data
 
-From a folder of roughly rotation-aligned `.glb` models of one category:
+From a folder of weakly aligned `.glb` models of one category (coarse category-level rotation alignment):
 ```bash
 python scripts/generate_spair.py --data_dir assets/car --category car --spair_root data/SPair-71k-synth
 ```

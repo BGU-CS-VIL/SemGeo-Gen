@@ -2,7 +2,7 @@
 
   python scripts/match_meshes.py --source a.glb --target b.glb --out pair.npz [--ply pair.ply]
 
-Both objects must be roughly rotation-aligned (category-level canonical orientation).
+Both objects must be weakly aligned (coarse category-level rotation alignment).
 Writes src_corr / tgt_corr (matched 3D points, unit-sphere-normalised frames), their indices
 into the sampled point clouds, and cosine similarities. --ply writes a coloured point cloud
 (source left, target right; matched points share a colour) for quick inspection.
