@@ -22,7 +22,6 @@ SPair-71k.
 - [x] Efficient synthetic SPair-71k data generation for training (`scripts/generate_spair.py`)
 - [ ] GeoAware-SC and MARCO training code: pretraining on our generated data, then fine-tuning on SPair-71k
 - [ ] List / download script for the 3D assets used to generate the training data
-- [ ] License
 
 ## Installation
 
@@ -103,6 +102,10 @@ From a folder of weakly aligned `.glb` models of one category (coarse category-l
 python scripts/generate_spair.py --data_dir assets/car --category car --spair_root data/SPair-71k-synth
 ```
 This writes 12K pairs in the SPair-71k format, ready for SPair-71k training pipelines.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Citation
 
