@@ -6,6 +6,11 @@ Roy Amoyal, Shira Ifergane, Oren Freifeld — *NeurIPS 2026*
 [![arXiv](https://img.shields.io/badge/arXiv-2610.32663-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.32663)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg?logo=googlechrome&logoColor=white)](https://bgu-cs-vil.github.io/SemGeo-Gen/)
 
+<p align="center">
+  <a href="https://bgu-cs-vil.github.io/SemGeo-Gen/"><img src="assets/pipeline.gif" width="480"
+    alt="SemGeo-Gen pipeline: DINOv2 feature lifting, CPA registration and correspondence pruning"></a>
+</p>
+
 SemGeo-Gen is an unsupervised method for generating approximate cross-instance
 semantic-geometric supervision from weakly aligned 3D object collections. Given only coarse
 category-level rotation alignment, it lifts multi-view DINOv2 features to 3D, aligns object
