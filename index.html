@@ -99,6 +99,11 @@
             <div class="fig-card">
                 <img class="fig" src="assets/figures/pipeline.png" alt="SemGeo-Gen pipeline: CPA registration of the source onto the target, establishing correspondences, and semantic correspondence pruning" loading="lazy">
             </div>
+            <div class="fig-card">
+                <video class="fig" src="assets/pipeline.mp4" poster="assets/pipeline_poster.jpg" autoplay muted loop playsinline preload="metadata" controls
+                    aria-label="SemGeo-Gen pipeline animation: DINOv2 feature lifting, CPA registration and correspondence pruning, for two cars and two airplanes"></video>
+            </div>
+            <p class="caption">The pipeline in motion: DINOv2 features are lifted from rendered views to 3D, the source is registered onto the target with a CPA deformation, and correspondences are matched and pruned (kept in green, rejected in red).</p>
 
             <div class="steps section-narrow">
                 <div class="step">
@@ -427,11 +432,11 @@
     </footer>
 
     <script>
-        // Teaser autoplay fallback: some phones block autoplay (iOS Low Power Mode, Android Data Saver,
+        // Autoplay fallback: some phones block autoplay (iOS Low Power Mode, Android Data Saver,
         // in-app browsers). Retry now, and again on the visitor's first tap or click.
         (function () {
-            const v = document.querySelector('.teaser video');
-            const tryPlay = () => { if (v.paused) v.play().catch(() => {}); };
+            const vids = document.querySelectorAll('video[autoplay]');
+            const tryPlay = () => vids.forEach(v => { if (v.paused) v.play().catch(() => {}); });
             tryPlay();
             ['touchend', 'click'].forEach(e => addEventListener(e, tryPlay, { once: true, passive: true }));
         })();
