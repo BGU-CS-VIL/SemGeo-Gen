@@ -7,7 +7,7 @@ Roy Amoyal, Shira Ifergane, Oren Freifeld — *NeurIPS 2026*
 [![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg?logo=googlechrome&logoColor=white)](https://bgu-cs-vil.github.io/SemGeo-Gen/)
 
 <p align="center">
-  <a href="https://bgu-cs-vil.github.io/SemGeo-Gen/"><img src="assets/pipeline.gif" width="480"
+  <a href="https://bgu-cs-vil.github.io/SemGeo-Gen/"><img src="assets/pipeline.webp" width="720"
     alt="SemGeo-Gen pipeline: DINOv2 feature lifting, CPA registration and correspondence pruning"></a>
 </p>
 
